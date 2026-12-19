@@ -1,0 +1,13 @@
+data/
+.venv/
+.workbuddy/
+__pycache__/
+*.pyc
+*.db*
+*.log
+*.bak
+.env*
+airbox.local.json
+airbox.selection.json
+dist/
+backup/

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空投箱</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="titlebar">
+    <div class="brand">
+      <button id="rail-toggle" class="icon-btn" title="切换侧栏"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M9 5v14"/></svg></button><img src="/favicon.ico" width="29" height="29" alt=""><span class="brand-name">空投箱</span>
+      
+    </div>
+    <div class="searchbar">
+      <span class="search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M16 16l5 5"/></svg></span>
+      <input id="q" aria-label="搜索文件" type="text" placeholder="搜索文件、目录或正文" autocomplete="off" spellcheck="false">
+      <button id="btn-clear" type="button" class="clear-btn" title="清空" hidden>✕</button>
+      <select id="fields" aria-label="搜索范围"><option value="all">含正文</option><option value="path">仅名称和路径</option></select><span class="kbd">Ctrl K</span>
+    </div>
+
+<div class="title-actions">
+      <button id="hotkey-badge" aria-label="快捷键说明" class="hotkey-badge icon-btn" title="查看快捷键" hidden></button>
+      <button aria-label="设置" id="btn-settings" type="button" class="icon-btn" title="设置"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg></button>
+      <button id="btn-hide" type="button" class="icon-btn" title="收起到托盘 (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M12 4v9m-4-4 4 4 4-4"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ============ 首次设置：候选来源 ============ -->
+  <main id="view-setup" class="view" hidden>
+    <div class="setup-wrap">
+      <h2>选择你的文件来源</h2>
+      <p class="hint">只收 AI 新成品？双击应用目录中的 connect.bat 完成连接，点「稍后选择」即可。若需要历史文件，再勾选下方目录。</p>
+      <p class="review" id="review" hidden></p>
+      <h3>本机工具</h3><div class="detected-tools" id="setup-tools"></div>
+      <div class="source-strip"><strong id="setup-scope">候选文件夹</strong>
+            <button id="setup-suggested" type="button" class="btn ghost small">勾选工具目录</button>
+            <button class="btn ghost small" id="setup-recent" type="button" title="仅在点击时读取 Windows 最近使用记录中的本地目录">最近使用</button>
+            <button class="btn ghost small" id="setup-all" type="button">全部目录</button></div>
+          <p class="hint" id="setup-why" aria-live="polite">公共下载可能包含多个应用的文件，默认保留共享标签。</p>
+      <button type="button" class="other-picks" id="setup-others" hidden></button>
+          <div id="setup-candidates" class="candidate-list"></div>
+      <div class="setup-custom path-add">
+        <select id="setup-tool" aria-label="指定工具"></select><input id="setup-custom-path" type="text" placeholder="也可以粘贴自定义文件夹路径" autocomplete="off" spellcheck="false">
+        <button id="setup-pick" type="button" class="btn ghost">浏览…</button>
+        <button id="setup-add-custom" type="button" class="btn">加入</button>
+      </div>
+      <div class="setup-actions">
+        <button id="setup-start" type="button" class="btn primary">开始使用</button>
+        <button id="setup-skip" type="button" class="btn ghost">稍后选择</button>
+      </div>
+      <p class="hint setup-foot">之后可在「设置」里随时添加、暂停、恢复或移除来源。</p>
+    </div>
+  </main>
+
+  <!-- ============ 主视图 ============ -->
+  <main id="view-main" class="view" hidden>
+    <aside id="rail"><nav id="origins"></nav>
+      <button id="manage" class="nav">管理文件夹</button></aside>
+    <div class="workspace"><div class="scope-row"><h2 id="scope">最近文件</h2>
+      <div class="switcher">
+        <button class="icon-btn" id="rows" title="列表" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg></button>
+        <button class="icon-btn" id="tiles" title="缩略图" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg></button>
+      </div></div>    <div class="filters">
+      <div id="cats" class="chips"></div>
+      <div class="filters-right"><button id="only-pin" class="chip" title="查看全部置顶文件">置顶</button>
+        <button id="btn-show-all" type="button" class="toggle-btn" hidden></button>
+        <select id="folder" title="按相对目录筛选"><option value="">全部目录</option></select>
+        <select id="sort" title="排序">
+          <option value="mtime">最新优先</option>
+          <option value="size">体积最大</option>
+          <option value="name">名称排序</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="list-pane">
+        <div class="list-head">
+          <span id="result-count">加载中…</span>
+          <span class="list-tips">↑ ↓ 切换　·　空格加入中转　·　拖文件名到外部</span>
+        </div>
+        <div id="list" class="list" tabindex="0"></div>
+        <div id="list-more" class="list-more" hidden>
+          <button id="btn-more" type="button" class="btn ghost">加载更多</button>
+        </div>
+      </section>
+
+      <section class="preview-pane"><button id="dismiss" class="icon-btn" title="关闭预览"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+        <div id="preview-empty" class="empty-preview">
+          <div class="empty-glyph"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M14 4v16 M6 9h5 M6 12h3"/></svg></div>
+          <div>点选文件查看内容</div>
+          <div class="empty-hint">↑ ↓ 切换　·　拖文件名到外部程序</div>
+        </div>
+        <div id="preview-body" class="preview-body" hidden></div>
+      </section>
+    </div>
+    <section id="basket" aria-label="临时中转区">
+      <div class="dock-name"><strong>临时中转区 <span id="amount" aria-live="polite">0</span></strong>
+        <small>仅引用 · 原件不动</small></div>
+      <div id="basket-empty"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>把文件图标拖到这里</div>
+      <div id="basket-items"></div>
+      <button id="undo" class="text-btn" hidden>撤销清空</button><button id="empty" title="仅清空引用，保留所有原件" class="text-btn">清空</button>
+      <button id="take" class="btn" title="按住拖到外部程序，按回车复制">⠿ 拖出全部</button>
+      <button id="batch" class="btn primary">全部复制</button>
+    </section></div>
+  </main>
+
+  <!-- ============ 设置视图 ============ -->
+  <main id="view-settings" class="view" hidden>
+    <div class="settings-head">
+      <h2>设置</h2>
+      <button id="btn-back" type="button" class="text-btn">← 返回</button>
+    </div>
+    <div class="settings-scroll">
+      <section class="settings-card">
+        <div class="card-head">
+          <h3>文件来源</h3>
+          <button id="btn-redetect" type="button" class="btn ghost small">重新检测工具</button>
+        </div>
+        <p class="hint">通过 connect.bat 连接 AI 工具后，交付的成品会按工具显示，原件保留在默认位置。目录标签仅表示归属，多个目录可共用一个项目名。</p>
+        
+        <div id="candidate-box" class="candidate-box" hidden>
+          <div class="candidate-title">本机工具 · 点选工具查看可用目录</div>
+          <div class="detected-tools" id="settings-tools"></div>
+          <div class="source-strip"><strong id="settings-scope">候选文件夹</strong>
+            <button id="settings-suggested" type="button" class="btn ghost small">勾选工具目录</button>
+            <button class="btn ghost small" id="settings-recent" type="button" title="仅在点击时读取 Windows 最近使用记录中的本地目录">最近使用</button>
+            <button class="btn ghost small" id="settings-all" type="button">全部目录</button></div>
+          <p class="hint" id="settings-why" aria-live="polite">公共下载可能包含多个应用的文件，默认保留共享标签。</p>
+          <button type="button" class="other-picks" id="settings-others" hidden></button>
+          <div id="settings-candidates" class="candidate-list"></div>
+          <div class="candidate-actions">
+            <button id="btn-add-candidates" type="button" class="btn primary small">添加所选目录</button>
+            <button id="btn-close-candidates" type="button" class="btn ghost small">收起</button>
+          </div>
+        </div>
+        <div class="path-add">
+          <select id="settings-tool" aria-label="归属工具"></select><input id="new-root" type="text" placeholder="自定义文件夹路径" autocomplete="off" spellcheck="false">
+          <button id="btn-add-root" type="button" class="btn">添加</button>
+          <button id="btn-pick-root" type="button" class="btn ghost">浏览…</button>
+        </div>
+        <div id="sources-list" class="path-list"></div>
+      </section>
+
+      <section class="settings-card">
+        <h3>置顶文件夹</h3>
+        <p class="hint">这些文件夹（及其子目录）里的文件会在列表顶部「置顶」分组显示，默认折叠，不挤占最新文件位置。</p>
+        <div id="pins-list" class="path-list"></div>
+        <div class="path-add">
+          <input id="new-pin" type="text" placeholder="置顶文件夹路径" autocomplete="off" spellcheck="false">
+          <button id="btn-add-pin" type="button" class="btn">添加</button>
+          <button id="btn-pick-pin" type="button" class="btn ghost">浏览…</button>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <h3>唤起与索引</h3>
+        <div class="setting-row">
+          <label>全局快捷键</label>
+          <input id="hotkey" type="text" class="short" placeholder="ctrl+shift+space" autocomplete="off" spellcheck="false">
+          <span id="hotkey-state" class="hint"></span>
+        </div>
+        <div class="setting-row">
+          <label>周期校验间隔（秒）</label>
+          <input id="index-interval" type="number" class="short" min="5" max="3600" value="60">
+          <span class="hint">实时监听负责秒级出现；周期校验只做兜底</span>
+        </div>
+        <label class="setting-row"><input id="tray-only" type="checkbox"> 启动时仅驻留托盘，首次唤起时再打开面板</label>
+        <div class="settings-actions">
+          <button id="btn-save-settings" type="button" class="btn primary">保存设置</button>
+          <button id="btn-reindex" type="button" class="btn">立即增量索引</button>
+          <button id="btn-rebuild" type="button" class="btn ghost">清空并重建索引</button>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <h3>数据与隐私</h3>
+        <div class="setting-row"><span id="disk"></span><button id="compact" class="btn">压缩旧索引</button></div>
+        <p class="hint">新正文自动压缩。整理只处理本地索引，期间更新可能延迟，请预留两倍数据库大小的临时空间。</p>
+        <p class="hint">全部在本机运行：只监听 127.0.0.1 并校验会话；凭据类文件不读取正文；HTML 只按源码预览。索引数据库可随时清空重建，置顶与来源配置会保留。</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status">准备中…</span>
+    <span class="spacer"></span>
+    <span id="stat-sources"></span>
+    <span id="stat-total"></span>
+  </footer>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="keys" aria-labelledby="keys-title">
+  <button id="keys-close" aria-label="关闭快捷键说明" class="icon-btn">×</button>
+  <h2 id="keys-title">快捷键</h2>
+  <p>全局显示 / 收起 <kbd id="active-key"></kbd></p>
+  <p>收起面板 / 返回上一级 <kbd>Esc</kbd></p>
+  <p>快捷键说明 <kbd>F1</kbd></p>
+  <p>搜索文件 <kbd>Ctrl + K</kbd></p>
+  <p>选择文件 <kbd>↑　↓</kbd></p>
+  <p>加入或移出中转区 <kbd>空格</kbd></p>
+  <p>打开选中文件 <kbd>Enter</kbd></p>
+  <p>复制文件 <kbd>Ctrl + C</kbd></p>
+  <p>复制路径 <kbd>Ctrl + Shift + C</kbd></p>
+  <div class="hint">搜索框按 ↓ 或 Enter 进入列表。文件操作需聚焦列表。拖左侧图标到下方中转区，拖文件名到外部程序。</div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
+
+
