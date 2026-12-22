@@ -1,11 +1,12 @@
 ---
 name: airbox
-display_name: 空投箱
-display_name_en: Airbox
-version: 1.1.0
+display_name: AI文件库·空投箱
+display_name_en: Airbox AI File Library
+version: 1.1.1
+license: MIT
 author: 途有引力 PathOrbit
-description: 在 Windows 上安装和管理空投箱。用户要求安装空投箱、检测 AI 工具、配置文件来源或排查本地成品收件时使用。先只读检测，确认后再配置。
-description_zh: 在一个 Windows 面板里查找多个 AI 工具生成的本地文件。按来源筛选，预览图片、文本和 HTML，批量复制或拖出，原件保留在项目里。
+description: 在 Windows 上安装和管理 AI文件库·空投箱（Airbox）。用户要求安装空投箱、检测 AI 工具、配置文件来源或排查本地成品收件时使用。先只读检测，确认后再配置。
+description_zh: 在 Windows 上按 AI 工具找回散落在不同项目里的本地文件。按来源筛选，预览图片、文本和 HTML，批量复制或拖出，原件保留在项目里。
 description_en: Find local files from multiple AI tools in one Windows panel. Filter by source, preview images, text and HTML, then copy or drag files together without moving the originals.
 examples_zh:
   - 帮我安装空投箱，先检测本机 AI 工具，等我确认后再配置。
@@ -17,8 +18,9 @@ examples_en:
   - Open Airbox and explain how to copy several files at once.
 ---
 
-# 空投箱
+# AI文件库·空投箱
 
+桌面面板和托盘仍叫「空投箱」。用户只问怎么拿文件时，直接介绍 Ctrl + Shift + 空格、按来源筛选、预览和临时中转，不触发安装或盘点。
 从本文件所在目录运行随包脚本。优先使用 Python 3.9+ 的 python 或 py -3。缺少运行环境时说明需要安装 Python 和系统 Edge，不要假装已启动。不要在聊天或日志展示用户名、绝对路径、配置原文、令牌和私人文件。
 
 ## 安装与匹配
@@ -68,6 +70,8 @@ pending_review 表示面板已接收候选，尚未索引。already_added 表示
 
 ## 失败处理
 
+- 用户只问“怎么没收到”时，先运行 `python -B airbox_skill.py status`。分别核对后台、本地成品是否已保存、来源是否配置，以及本次交付是否有回执。目录监听与工具直送分开说明，缺少证据时说待验证，不自动重装。
+- 用户反馈卡顿时，先只读核对后台负载、来源规模和周期校验间隔。避免反复唤窗和重建索引。确认是周期扫描且实时监听正常后，可建议将设置里的周期校验间隔调至 1800 秒。说明漏报可能延迟补齐，征得同意后再改，记录旧值并跨原周期复测。
+
 - 仅 shown 表示已核对面板可见且在前台。requested 只表示已发出请求，按返回的后台、窗口、前台状态说明未确认的环节。不要反复启动、要求用户反复找窗口或终止浏览器。launcher_unavailable 表示绑定入口已移动或改变，请核对原项目，不能另起空库。不要直接执行技能副本的 start.bat 来绕过绑定。
 - 功能验收、快捷键、手工部署与索引维护可查同目录 README.md。不要删除数据库来重置索引。
-

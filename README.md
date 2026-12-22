@@ -1,10 +1,14 @@
-# 空投箱 · Airbox
+# AI文件库·空投箱 | Airbox
 
 把多个 AI 工具生成的本地文件放在一个 Windows 面板里查找、预览和取用。原件保留在各自项目里。
 
 ![切换来源查看封面、口播稿和 HTML](docs/preview.gif)
 
+按 **Ctrl + Shift + 空格** 唤出面板。左边选工具，点文件预览。把文件图标拖进底部临时中转区，凑齐后一并复制。清空中转区会保留原件。
+
 ## 安装
+
+在 WorkBuddy 技能广场搜索「空投箱」，或按下方步骤导入 GitHub 版本。技能 ID 仍为 `airbox`，桌面和托盘仍显示「空投箱」。请选择一种安装方式。
 
 在 [版本下载页](https://github.com/MetalRiver/airbox/releases/latest) 选择 **airbox.zip**。GitHub 自动打包的 Source code 包含仓库目录，不能直接当技能包导入。
 
@@ -39,3 +43,6 @@
 
 [使用说明](airbox/README.md) · [技能定义](airbox/SKILL.md) · [WorkBuddy 技能规范](https://open.workbuddy.cn/docs/skill)
 
+## 许可
+
+[MIT](LICENSE) · 途有引力 PathOrbit

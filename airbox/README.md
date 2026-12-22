@@ -1,8 +1,8 @@
-# 空投箱 · AI 文件中转（Windows 轻量面板）
+# AI文件库·空投箱（Windows 轻量面板）
 
 ## 从 WorkBuddy 安装
 
-将完整 airbox.zip 导入 WorkBuddy 技能，安装后说“帮我安装空投箱，先识别本机 AI 工具，让我确认”。核对清单后回复“全部匹配”或告诉它只选哪些。也能补充漏检工具或取消。安装 Skill 本身不会更改其他客户端。
+在技能广场搜索「空投箱」或将完整 airbox.zip 导入 WorkBuddy 技能，安装后说“帮我安装空投箱，先识别本机 AI 工具，让我确认”。核对清单后回复“全部匹配”或告诉它只选哪些。也能补充漏检工具或取消。安装 Skill 本身不会更改其他客户端。
 
 需要 Windows、Edge 和 Python 3.9+。首次部署自动创建独立运行环境，可能联网安装依赖。面板与 Skill 分开存放，原项目已绑定时优先复用。Codex、ZCode 支持尝试写入用户配置。WorkBuddy、豆包需要完成各自客户端内的连接和授权。MiniMax Code 和 CodeBuddy CN 可在确认后向现有配置添加本地服务。若冲突或配置缺失，请在客户端核对。其他工具按向导逐项确认。检测不遍历私人文件，可能遗漏便携版、网页和改名应用。
 
@@ -200,3 +200,27 @@ cd /d "<本目录>"
 ## 验证范围
 
 隔离的 Edge 和临时数据库使用四个目录、三个工具标签、两个项目、十个文件。检查了工具筛选、项目聚合、归属修改、跨视图中转、移除、清空、批量请求、路径去重、无效和越界路径拒绝、CF_HDROP 路径编码以及原件哈希。自动测试在原生剪贴板与 OLE 接口处使用替身，未实际改写系统剪贴板或投放到其他应用。热键和真实鼠标跨应用投放仍需桌面验证。
+
+## License
+
+MIT License
+
+Copyright (c) 2026 途有引力 PathOrbit
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
