@@ -1,11 +1,11 @@
 ---
-name: airbox
-display_name: AI文件库·空投箱
-display_name_en: Airbox AI File Library
-version: 1.1.1
+name: pathorbit-airbox
+display_name: AI文件库·空投箱助手
+display_name_en: Airbox AI File Library Assistant
+version: 1.1.2
 license: MIT
 author: 途有引力 PathOrbit
-description: 在 Windows 上安装和管理 AI文件库·空投箱（Airbox）。用户要求安装空投箱、检测 AI 工具、配置文件来源或排查本地成品收件时使用。先只读检测，确认后再配置。
+description: 在 Windows 上安装和管理 AI文件库·空投箱助手（Airbox）。用户要求安装空投箱、检测 AI 工具、配置文件来源或排查本地成品收件时使用。先只读检测，确认后再配置。
 description_zh: 在 Windows 上按 AI 工具找回散落在不同项目里的本地文件。按来源筛选，预览图片、文本和 HTML，批量复制或拖出，原件保留在项目里。
 description_en: Find local files from multiple AI tools in one Windows panel. Filter by source, preview images, text and HTML, then copy or drag files together without moving the originals.
 examples_zh:
@@ -18,12 +18,14 @@ examples_en:
   - Open Airbox and explain how to copy several files at once.
 ---
 
-# AI文件库·空投箱
+# AI文件库·空投箱助手
 
 桌面面板和托盘仍叫「空投箱」。用户只问怎么拿文件时，直接介绍 Ctrl + Shift + 空格、按来源筛选、预览和临时中转，不触发安装或盘点。
 从本文件所在目录运行随包脚本。优先使用 Python 3.9+ 的 python 或 py -3。缺少运行环境时说明需要安装 Python 和系统 Edge，不要假装已启动。不要在聊天或日志展示用户名、绝对路径、配置原文、令牌和私人文件。
 
 ## 安装与匹配
+
+旧版 airbox 和新版 pathorbit-airbox 共用桌面程序。只启用一个技能。发现已有安装时先核对 status 和已有绑定，未确认绑定不可另启副本、覆盖设置或重新添加连接器。
 
 1. 用户要求安装、首次运行、匹配或重新检测时，先执行 `python -B airbox_skill.py inventory`。只读盘点，禁止先运行 open、setup 或扫描用户文件夹。
 2. 将所有候选按模式列出工具名、证据和数量。automatic 表示可尝试配置用户级 MCP 和追加全局交付规则。service 表示仅配置本地服务。watch 表示可单独确认新增监听。guided 表示需要在对应客户端添加本地连接器和规则。missing 表示快捷方式失效，排除在自动操作外。unverified 只表示有安装线索，可能是普通软件。列出用户点名却未发现的工具。不要称已接通或保证找全。

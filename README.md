@@ -1,4 +1,4 @@
-# AI文件库·空投箱 | Airbox
+# AI文件库·空投箱助手 | Airbox
 
 把多个 AI 工具生成的本地文件放在一个 Windows 面板里查找、预览和取用。原件保留在各自项目里。
 
@@ -8,13 +8,18 @@
 
 ## 安装
 
-在 WorkBuddy 技能广场搜索「空投箱」，或按下方步骤导入 GitHub 版本。技能 ID 仍为 `airbox`，桌面和托盘仍显示「空投箱」。请选择一种安装方式。
+桌面和托盘仍叫「空投箱」。两个包共用桌面程序，请只选一个。已安装的用户先核对原技能 ID 和本机绑定，保留已有设置。
 
-在 [版本下载页](https://github.com/MetalRiver/airbox/releases/latest) 选择 **airbox.zip**。GitHub 自动打包的 Source code 包含仓库目录，不能直接当技能包导入。
+在 [版本下载页](https://github.com/MetalRiver/airbox/releases/latest) 选择对应附件。
+
+- **首次安装**或已使用 `pathorbit-airbox`，下载 [pathorbit-airbox.zip](https://github.com/MetalRiver/airbox/releases/latest/download/pathorbit-airbox.zip)。
+- **原 ID 为 airbox**，使用 [airbox.zip](https://github.com/MetalRiver/airbox/releases/latest/download/airbox.zip) 保留原标识。技能广场用户优先从原条目升级。
+
+GitHub 自动打包的 Source code 包含仓库目录，不能直接当技能包导入。
 
 准备好 Windows 10 或 11、Microsoft Edge 和 Python 3.9 或更高版本。首次部署可能联网安装 pystray 和 Pillow。
 
-1. 在 WorkBuddy 技能管理中导入完整的 airbox.zip。
+1. 在 WorkBuddy 技能管理中导入所选的完整 ZIP。
 2. 安装后发出下面的请求，或复制[完整安装提示词](docs/install.txt)。
 3. 确认需要接入的工具，按客户端提示登录或授权。目录监听需要另外确认。
 
@@ -37,11 +42,11 @@
 
 ## 维护与验证
 
-仓库中的 airbox 文件夹是可分发的技能源码。使用 Python 3.9+ 在仓库根目录运行 `python -B build.py`，生成 dist/airbox.zip 和 SHA256SUMS.txt。仅打包 files.json 中列出的文件。新增资源后需要同步检查清单。
+仓库中的 pathorbit-airbox 文件夹是可分发的技能源码。使用 Python 3.9+ 在仓库根目录运行 `python -B build.py`，在 dist 中生成两个 ZIP 和 SHA256SUMS.txt。仅打包 files.json 中列出的文件。新增资源后需要同步检查清单。
 
 验收时用两个新任务按客户端默认位置分别生成不同名称的文本文件，不提示交付。检查工具归属、预览、定位和批量复制。按 Esc 收起再唤醒，确认设置可点。
 
-[使用说明](airbox/README.md) · [技能定义](airbox/SKILL.md) · [WorkBuddy 技能规范](https://open.workbuddy.cn/docs/skill)
+[使用说明](pathorbit-airbox/README.md) · [技能定义](pathorbit-airbox/SKILL.md) · [WorkBuddy 技能规范](https://open.workbuddy.cn/docs/skill)
 
 ## 许可
 
